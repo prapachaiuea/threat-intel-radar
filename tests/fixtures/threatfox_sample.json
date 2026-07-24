@@ -1,0 +1,74 @@
+{
+  "1856797": [
+    {
+      "ioc_value": "https://bouoher.lol/api/v1/status",
+      "ioc_type": "url",
+      "threat_type": "payload_delivery",
+      "malware": "js.kongtuke",
+      "malware_alias": "TAG-124,js.LandUpdate808",
+      "malware_printable": "KongTuke",
+      "first_seen_utc": "2026-07-24 15:17:55",
+      "last_seen_utc": "2026-07-24 15:09:44",
+      "confidence_level": 100,
+      "is_compromised": true,
+      "reference": "https://infosec.exchange/@monitorsg/116975353242918020",
+      "tags": "KongTuke",
+      "anonymous": 0,
+      "reporter": "monitorsg"
+    }
+  ],
+  "1856799": [
+    {
+      "ioc_value": "tommy-ee.top",
+      "ioc_type": "domain",
+      "threat_type": "payload_delivery",
+      "malware": "js.kongtuke",
+      "malware_alias": "TAG-124,js.LandUpdate808",
+      "malware_printable": "KongTuke",
+      "first_seen_utc": "2026-07-24 15:17:54",
+      "last_seen_utc": "2026-07-24 15:09:45",
+      "confidence_level": 100,
+      "is_compromised": true,
+      "reference": "https://infosec.exchange/@monitorsg/116975353242918020",
+      "tags": "KongTuke",
+      "anonymous": 0,
+      "reporter": "monitorsg"
+    }
+  ],
+  "1856800": [
+    {
+      "ioc_value": "js-sec.seketafrica.org",
+      "ioc_type": "domain",
+      "threat_type": "botnet_cc",
+      "malware": "js.fakeupdates",
+      "malware_alias": "FakeUpdate,GhoLoader,SocGholish",
+      "malware_printable": "FAKEUPDATES",
+      "first_seen_utc": "2026-07-24 15:17:54",
+      "last_seen_utc": null,
+      "confidence_level": 100,
+      "is_compromised": true,
+      "reference": "https://infosec.exchange/@monitorsg/116975357941286597",
+      "tags": "SocGholish",
+      "anonymous": 0,
+      "reporter": "monitorsg"
+    }
+  ],
+  "1856804": [
+    {
+      "ioc_value": "168.144.135.136:8080",
+      "ioc_type": "ip:port",
+      "threat_type": "botnet_cc",
+      "malware": "elf.aisuru",
+      "malware_alias": null,
+      "malware_printable": "Aisuru",
+      "first_seen_utc": "2026-07-24 15:17:53",
+      "last_seen_utc": null,
+      "confidence_level": 100,
+      "is_compromised": false,
+      "reference": null,
+      "tags": "Aisuru,c2",
+      "anonymous": 0,
+      "reporter": "Bitsight"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threat Intel Radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+{% set max_type_count = counts_by_type[0][1] if counts_by_type else 1 %}
+{% set max_threat_count = counts_by_threat_type[0][1] if counts_by_threat_type else 1 %}
+{% set max_malware_count = top_malware[0][1] if top_malware else 1 %}
+{% set net_blips = [gap.layer_counts.get('network', 0), 18] | min %}
+{% set file_blips = [gap.layer_counts.get('file', 0), 8] | min %}
+{% set host_blips = [gap.layer_counts.get('host', 0), 6] | min %}
+
+<main class="page">
+
+  <header class="hero">
+    <p class="eyebrow">Live threat intel &middot; refreshed {{ generated_at }}</p>
+
+    <div class="hero-grid">
+      <div class="scope" role="img" aria-label="Radar plot: {{ gap.network_pct }} percent of tracked indicators are network-layer, {{ gap.file_pct }} percent are file-layer, and {{ gap.host_pct }} percent are host-layer.">
+        <div class="ring ring--network"><span class="ring-label">network</span></div>
+        <div class="ring ring--file"><span class="ring-label">file</span></div>
+        <div class="ring ring--host"><span class="ring-label">host</span></div>
+        <div class="sweep"></div>
+
+        {% for i in range(net_blips) %}
+        <span class="blip blip--network" style="--angle: {{ (i * 360 / net_blips) | round(1) }}deg;"></span>
+        {% endfor %}
+        {% for i in range(file_blips) %}
+        <span class="blip blip--file" style="--angle: {{ (i * 360 / file_blips + 15) | round(1) }}deg;"></span>
+        {% endfor %}
+        {% for i in range(host_blips) %}
+        <span class="blip blip--host" style="--angle: {{ (i * 360 / 6) | round(1) }}deg;"></span>
+        {% endfor %}
+
+        <div class="scope-center">
+          <span class="scope-total">{{ total_count | commas }}</span>
+          <span class="scope-total-label">unique IOCs</span>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Today's threat activity, by layer.</h1>
+        <p class="finding">{{ gap.note }}</p>
+        <dl class="layer-stats">
+          <div><dt>Network</dt><dd>{{ gap.network_pct }}%</dd></div>
+          <div><dt>File</dt><dd>{{ gap.file_pct }}%</dd></div>
+          <div><dt>Host</dt><dd>{{ gap.host_pct }}%</dd></div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <section class="feed-strip" aria-label="Feed status">
+    {% for source, status in feed_status.items() %}
+    <div class="feed-chip {{ 'feed-chip--ok' if status.ok else 'feed-chip--down' }}">
+      <span class="feed-dot"></span>
+      <span class="feed-name">{{ source }}</span>
+      {% if status.ok %}
+      <span class="feed-count">{{ status.count }} IOCs</span>
+      {% else %}
+      <span class="feed-count">unreachable &mdash; {{ status.error }}</span>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="panels">
+    <div class="panel">
+      <h2>Indicator types</h2>
+      <ul class="bar-list">
+        {% for ioc_type, count in counts_by_type %}
+        <li class="bar-row">
+          <span class="bar-label">{{ ioc_type }}</span>
+          <span class="bar-track"><span class="bar-fill" style="width: {{ (count / max_type_count * 100) | round(1) }}%"></span></span>
+          <span class="bar-count">{{ count | commas }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>Threat types</h2>
+      <ul class="bar-list">
+        {% for threat_type, count in counts_by_threat_type %}
+        <li class="bar-row">
+          <span class="bar-label">{{ threat_type }}</span>
+          <span class="bar-track"><span class="bar-fill bar-fill--alt" style="width: {{ (count / max_threat_count * 100) | round(1) }}%"></span></span>
+          <span class="bar-count">{{ count | commas }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>Top malware families</h2>
+      <ul class="bar-list">
+        {% for malware, count in top_malware %}
+        <li class="bar-row">
+          <span class="bar-label">{{ malware }}</span>
+          <span class="bar-track"><span class="bar-fill bar-fill--alt" style="width: {{ (count / max_malware_count * 100) | round(1) }}%"></span></span>
+          <span class="bar-count">{{ count | commas }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wire">
+    <h2>Live wire &mdash; most recent indicators</h2>
+    <ul class="wire-list">
+      {% for ioc in recent_iocs %}
+      <li class="wire-row">
+        <span class="wire-time">{{ ioc.first_seen }}</span>
+        <span class="wire-type">{{ ioc.ioc_type }}</span>
+        <span class="wire-value" title="{{ ioc.value }}">
+          {% if ioc.reference %}<a href="{{ ioc.reference }}" target="_blank" rel="noopener">{{ ioc.value }}</a>{% else %}{{ ioc.value }}{% endif %}
+        </span>
+        <span class="wire-malware">{{ ioc.malware or ioc.threat_type }}</span>
+        <span class="wire-source">{{ ioc.source }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <footer class="about">
+    <hr>
+    <p>
+      This page rebuilds once a day from three free, no-auth feeds &mdash;
+      <a href="https://urlhaus.abuse.ch/" target="_blank" rel="noopener">URLhaus</a>,
+      <a href="https://feodotracker.abuse.ch/" target="_blank" rel="noopener">Feodo Tracker</a>, and
+      <a href="https://threatfox.abuse.ch/" target="_blank" rel="noopener">ThreatFox</a>, all run by abuse.ch &mdash;
+      and keeps no history between runs. Trend-over-time tracking is a planned v2, not half-built here.
+      The layer-coverage note above is a deliberate methodology choice: these feeds report network and
+      file indicators, a companion project's detection rules watch host telemetry, and this page won't
+      pretend those two things are the same layer.
+    </p>
+  </footer>
+
+</main>
+</body>
+</html>

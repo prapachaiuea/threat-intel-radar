@@ -1,0 +1,11 @@
+################################################################
+# abuse.ch URLhaus Database Dump (CSV - recent URLs only)      #
+# Last updated: 2026-07-24 15:07:27 (UTC)                      #
+################################################################
+#
+# id,dateadded,url,url_status,last_online,threat,tags,urlhaus_link,reporter
+"3891260","2026-07-24 15:18:14","http://91.92.242.236/files-129312398/files/file_9b06b3302db9dc02.exe","offline","","malware_download","c2-monitor-auto,dropped-by-amadey","https://urlhaus.abuse.ch/url/3891260/","c2hunter"
+"3891259","2026-07-24 15:07:27","http://110.37.73.3:37630/i","online","2026-07-24 15:07:27","malware_download","32-bit,arm,elf,mirai,Mozi","https://urlhaus.abuse.ch/url/3891259/","geenensp"
+"3891258","2026-07-24 15:06:19","http://27.8.3.55:37740/bin.sh","online","2026-07-24 15:06:19","malware_download","32-bit,arm,elf,mirai,Mozi","https://urlhaus.abuse.ch/url/3891258/","geenensp"
+"3891257","2026-07-24 15:00:39","http://112.248.163.115:59935/i","online","2026-07-24 15:00:39","malware_download","Mozi","https://urlhaus.abuse.ch/url/3891257/","GAYINT_DOT_ORG"
+"3891256","2026-07-24 14:35:25","http://182.127.102.174:34892/i","online","2026-07-24 14:35:25","malware_download","32-bit,elf,mips,Mozi","https://urlhaus.abuse.ch/url/3891256/","geenensp"
