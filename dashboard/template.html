@@ -112,11 +112,24 @@
     </div>
   </section>
 
+  {% set wire_types = recent_iocs | map(attribute='ioc_type') | unique | list %}
   <section class="wire">
     <h2>Live wire &mdash; most recent indicators</h2>
-    <ul class="wire-list">
+
+    <div class="wire-controls">
+      <input type="search" id="wire-search" class="wire-search" placeholder="Search value, malware, source&hellip;" aria-label="Search live wire">
+      <div class="wire-filters" role="group" aria-label="Filter by indicator type">
+        <button type="button" class="filter-chip is-active" data-filter-type="all">All</button>
+        {% for t in wire_types %}
+        <button type="button" class="filter-chip" data-filter-type="{{ t }}">{{ t }}</button>
+        {% endfor %}
+      </div>
+      <p class="wire-status" id="wire-status" aria-live="polite"></p>
+    </div>
+
+    <ul class="wire-list" id="wire-list">
       {% for ioc in recent_iocs %}
-      <li class="wire-row">
+      <li class="wire-row" data-type="{{ ioc.ioc_type }}" data-search="{{ (ioc.value ~ ' ' ~ (ioc.malware or '') ~ ' ' ~ ioc.threat_type ~ ' ' ~ ioc.source) | lower }}">
         <span class="wire-time">{{ ioc.first_seen }}</span>
         <span class="wire-type">{{ ioc.ioc_type }}</span>
         <span class="wire-value" title="{{ ioc.value }}">
@@ -127,6 +140,7 @@
       </li>
       {% endfor %}
     </ul>
+    <p id="wire-empty" class="wire-empty hidden">No indicators match that search &mdash; try a different term or clear the filter.</p>
   </section>
 
   <footer class="about">
@@ -144,5 +158,6 @@
   </footer>
 
 </main>
+<script src="script.js"></script>
 </body>
 </html>

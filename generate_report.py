@@ -61,6 +61,7 @@ def render(report_data: dict) -> None:
     (OUTPUT_DIR / "index.html").write_text(template.render(**report_data), encoding="utf-8")
 
     shutil.copy(DASHBOARD_DIR / "style.css", OUTPUT_DIR / "style.css")
+    shutil.copy(DASHBOARD_DIR / "script.js", OUTPUT_DIR / "script.js")
 
     snapshot = dict(report_data)
     snapshot["recent_iocs"] = [ioc.__dict__ for ioc in report_data["recent_iocs"]]

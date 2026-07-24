@@ -293,6 +293,60 @@ a { color: var(--amber); }
   margin: 0 0 18px;
 }
 
+.wire-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.wire-search {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  padding: 9px 12px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  min-width: 220px;
+  flex: 1;
+}
+
+.wire-search::placeholder { color: var(--text-muted); }
+
+.wire-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.filter-chip {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  padding: 6px 13px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.filter-chip.is-active {
+  background: rgba(232, 163, 61, 0.14);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.filter-chip:hover { color: var(--text); }
+.filter-chip.is-active:hover { color: var(--amber); }
+
+.wire-status {
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
 .wire-list {
   list-style: none;
   margin: 0;
@@ -301,6 +355,18 @@ a { color: var(--amber); }
   max-height: 520px;
   overflow-y: auto;
 }
+
+.wire-row.hidden { display: none; }
+
+.wire-empty {
+  padding: 24px 4px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.wire-empty.hidden { display: none; }
 
 .wire-row {
   display: grid;
